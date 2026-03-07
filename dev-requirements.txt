@@ -15,8 +15,6 @@ autopep8==2.3.2
     # via py-eq-patcher (pyproject.toml)
 beautifulsoup4==4.14.3
     # via py-eq-patcher (pyproject.toml)
-build==1.4.0
-    # via pip-tools
 cattrs==26.1.0
     # via
     #   jedi-language-server
@@ -26,8 +24,6 @@ certifi==2026.2.25
     # via
     #   httpcore
     #   httpx
-click==8.3.1
-    # via pip-tools
 docstring-to-markdown==0.17
     # via jedi-language-server
 h11==0.16.0
@@ -50,22 +46,12 @@ lsprotocol==2025.0.0
     # via
     #   jedi-language-server
     #   pygls
-packaging==26.0
-    # via
-    #   build
-    #   wheel
 parso==0.8.6
     # via jedi
-pip-tools==7.5.3
-    # via py-eq-patcher (pyproject.toml)
 pycodestyle==2.14.0
     # via autopep8
 pygls==2.0.1
     # via jedi-language-server
-pyproject-hooks==1.2.0
-    # via
-    #   build
-    #   pip-tools
 soupsieve==2.8.3
     # via beautifulsoup4
 typing-extensions==4.15.0
@@ -73,11 +59,5 @@ typing-extensions==4.15.0
     #   beautifulsoup4
     #   cattrs
     #   docstring-to-markdown
-wheel==0.46.3
-    # via pip-tools
 zipp==3.23.0
     # via importlib-metadata
-
-# The following packages are considered to be unsafe in a requirements file:
-# pip
-# setuptools

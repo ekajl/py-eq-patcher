@@ -1,4 +1,4 @@
-.PHONY: install-dev update-deps check
+.PHONY: install-dev update-deps check format
 
 install-dev:
 	pip install -e .[dev]
@@ -10,5 +10,8 @@ update-deps:
 
 check: 
 	pip check
+
+format:
+	autopep8 -a -i -r .
 
 update: install-dev update-deps check

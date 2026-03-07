@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 P99_WEBSITE = "https://www.project1999.com/"
 P99_WEBSITE_TEXT_RE = "Patch Files"
 
+
 def patch(args):
     try:
         response = httpx.get(P99_WEBSITE)
@@ -41,7 +42,7 @@ def patch(args):
         unzip(patch_files_save_path, extracted_files_path)
 
         dst_files_path = Path(args.folder)
-        
+
         for file_path in extracted_files_path.rglob("*"):
             if file_path.is_file():
                 file_match = file_path.relative_to(extracted_files_path)
@@ -49,13 +50,16 @@ def patch(args):
                 src_md5 = calculate_md5(file_path)
                 dst_md5 = calculate_md5(dst_file_path)
                 if dst_md5 is None:
-                    logger.info(f"{file_match} wasn't found in {dst_files_path}, patching..")
+                    logger.info(
+                        f"{file_match} wasn't found in {dst_files_path}, patching..")
                     patch_file(file_path, dst_file_path, args.dry_run)
                 elif src_md5 != dst_md5:
-                    logger.info(f"{file_match} updated in latest patch set, patching..")
+                    logger.info(
+                        f"{file_match} updated in latest patch set, patching..")
                     patch_file(file_path, dst_file_path, args.dry_run)
                 else:
-                    logger.info(f"{file_match} isn't changed in the lastest patch set, skipping..")
+                    logger.info(
+                        f"{file_match} isn't changed in the lastest patch set, skipping..")
                     continue
-                
+
         logger.info("Patching complete")

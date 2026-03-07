@@ -31,7 +31,6 @@ def main():
         help="Dry run mode. Does everything short of patching",
     )
 
-
     subparsers = parser.add_subparsers()
 
     add_patch_parser(subparsers)

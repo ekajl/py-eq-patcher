@@ -5,12 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "py-eq-patcher"
 authors = [{ name = "Jake Lilly", email = "lillyjsm@gmail.com" }]
-dynamic = ["dependencies", "optional-dependencies", "version"]
+dynamic = ["version"]
 readme = "README.md"
+dependencies = ["beautifulsoup4", "httpx"]
+
+[project.optional-dependencies]
+dev = ["autopep8", "jedi-language-server", "pip-tools"]
 
 [tool.setuptools.dynamic]
-dependencies = { file = ["requirements/base.txt"] }
-optional-dependencies.dev = { file = ["requirements/dev.txt"] }
 version = { attr = "py_eq_patcher.__version__" }
 
 [project.scripts]

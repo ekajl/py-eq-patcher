@@ -1,2 +1,2 @@
---constraint constraints.txt
 beautifulsoup4
+httpx

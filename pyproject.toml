@@ -3,13 +3,15 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "p99-patcher"
+name = "py-eq-patcher"
 authors = [{ name = "Jake Lilly", email = "lillyjsm@gmail.com" }]
-dynamic = ["version"]
+dynamic = ["dependencies", "optional-dependencies", "version"]
 readme = "README.md"
 
 [tool.setuptools.dynamic]
-version = { attr = "p99_patcher.__version__" }
+dependencies = { file = ["requirements/base.txt"] }
+optional-dependencies.dev = { file = ["requirements/dev.txt"] }
+version = { attr = "py_eq_patcher.__version__" }
 
 [project.scripts]
-p99-patcher = "p99_patcher.cli:main"
+py-eq-patcher = "py_eq_patcher.cli:main"

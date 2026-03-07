@@ -1,5 +1,9 @@
 import argparse
-from . import commands 
+import logging
+from . import commands, logcfg
+
+
+logger = logging.getLogger(__name__)
 
 
 def add_patch_parser(parent):
@@ -20,6 +24,13 @@ def main():
         default=False,
         help="Display version number",
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        default=False,
+        help="Dry run mode. Does everything short of patching",
+    )
+
 
     subparsers = parser.add_subparsers()
 
@@ -28,6 +39,7 @@ def main():
     args = parser.parse_args()
 
     if getattr(args, "func", None):
+        logger.info("Running patch func")
         args.func(args)
     else:
         parser.print_help()

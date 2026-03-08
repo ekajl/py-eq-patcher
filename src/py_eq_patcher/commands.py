@@ -43,6 +43,8 @@ def patch(args):
 
         dst_files_path = Path(args.folder)
 
+        patched_file_count = 0
+        
         for file_path in extracted_files_path.rglob("*"):
             if file_path.is_file():
                 file_match = file_path.relative_to(extracted_files_path)
@@ -50,16 +52,21 @@ def patch(args):
                 src_md5 = calculate_md5(file_path)
                 dst_md5 = calculate_md5(dst_file_path)
                 if dst_md5 is None:
-                    logger.info(
+                    logger.debug(
                         f"{file_match} wasn't found in {dst_files_path}, patching..")
                     patch_file(file_path, dst_file_path, args.dry_run)
+                    patched_file_count += 1
                 elif src_md5 != dst_md5:
-                    logger.info(
+                    logger.debug(
                         f"{file_match} updated in latest patch set, patching..")
                     patch_file(file_path, dst_file_path, args.dry_run)
+                    patched_file_count += 1
                 else:
-                    logger.info(
+                    logger.debug(
                         f"{file_match} isn't changed in the lastest patch set, skipping..")
                     continue
 
-        logger.info("Patching complete")
+        if patched_file_count > 0:
+            logger.info(f"Patching complete. {patched_file_count} files updated.")
+        else:
+            logger.info("Game directory is up to date, no files to patch")

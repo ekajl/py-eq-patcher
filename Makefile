@@ -1,17 +1,30 @@
-.PHONY: install-dev update-deps check format
+.PHONY: install-dev update-deps check format update
 
-install-dev:
-	pip install -e .[dev]
+VIRTUAL_ENV ?= .venv
+PYTHON ?= python3
+PIP = $(VIRTUAL_ENV)/bin/pip
+PIP_COMPILE = $(VIRTUAL_ENV)/bin/pip-compile
 
-update-deps:
-	pip install --upgrade pip pip-tools
-	pip-compile --upgrade --resolver backtracking --output-file requirements.txt pyproject.toml
-	pip-compile --upgrade --resolver backtracking --extra dev --output-file dev-requirements.txt pyproject.toml
+.venv/bin/python:
+	${PYTHON} -m venv ${VIRTUAL_ENV}
+	${PIP} install pip-tools
 
-check: 
-	pip check
+.venv/.install.timestamp: ${VIRTUAL_ENV}/bin/python pyproject.toml requirements.txt dev-requirements.txt
+	${VIRTUAL_ENV}/bin/pip-sync requirements.txt dev-requirements.txt
+	touch ${VIRTUAL_ENV}/.install.timestamp
 
-format:
-	autopep8 -a -i -r .
+install-dev: ${VIRTUAL_ENV}/.install.timestamp
+	${PIP} install -e .[dev]
 
-update: install-dev update-deps check
+update-deps: .venv/.install.timestamp
+	${PIP} install --upgrade pip pip-tools
+	${PIP_COMPILE} --upgrade --resolver backtracking --output-file requirements.txt pyproject.toml
+	${PIP_COMPILE} --upgrade --resolver backtracking --extra dev --output-file dev-requirements.txt pyproject.toml
+
+check: .venv/.install.timestamp
+	${PIP} check
+
+format: .venv/.install.timestamp
+	${VIRTUAL_ENV}/bin/autopep8 -a -i -r .
+
+update: update-deps check

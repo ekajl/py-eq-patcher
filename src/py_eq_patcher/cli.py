@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
 
     if getattr(args, "func", None):
-        logger.info("Running patch func")
+        logger.debug("Running patch func")
         args.func(args)
     else:
         parser.print_help()

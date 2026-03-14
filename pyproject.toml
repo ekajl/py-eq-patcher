@@ -10,7 +10,7 @@ readme = "README.md"
 dependencies = ["beautifulsoup4", "httpx"]
 
 [project.optional-dependencies]
-dev = ["autopep8", "jedi-language-server"]
+dev = ["autopep8", "jedi-language-server", "pytest"]
 
 [tool.setuptools.dynamic]
 version = { attr = "py_eq_patcher.__version__" }

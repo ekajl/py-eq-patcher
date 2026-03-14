@@ -1,0 +1,3 @@
+class NoPatchFoundException(Exception):
+    pass
+

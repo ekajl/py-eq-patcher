@@ -9,11 +9,11 @@ PIP_COMPILE = $(VIRTUAL_ENV)/bin/pip-compile
 	${PYTHON} -m venv ${VIRTUAL_ENV}
 	${PIP} install pip-tools
 
-.venv/.install.timestamp: ${VIRTUAL_ENV}/bin/python pyproject.toml requirements.txt dev-requirements.txt
+.venv/.install.timestamp: .venv/bin/python pyproject.toml requirements.txt dev-requirements.txt
 	${VIRTUAL_ENV}/bin/pip-sync requirements.txt dev-requirements.txt
 	touch ${VIRTUAL_ENV}/.install.timestamp
 
-install-dev: ${VIRTUAL_ENV}/.install.timestamp
+install-dev: .venv/.install.timestamp
 	${PIP} install -e .[dev]
 
 update-deps: .venv/.install.timestamp

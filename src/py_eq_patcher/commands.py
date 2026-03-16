@@ -22,9 +22,11 @@ def patch(args):
         latest_patch_set = get_latest_patch_set()
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            extracted_zip_dir = get_zip_and_unpack(url=latest_patch_set.url, download_path=tmpdir)
+            extracted_zip_dir = get_zip_and_unpack(
+                url=latest_patch_set.url, download_path=tmpdir)
             user_p99_dir = Path(args.folder)
-            files_patched = apply_patches(extracted_zip_dir, user_p99_dir, dry_run=args.dry_run)
+            files_patched = apply_patches(
+                extracted_zip_dir, user_p99_dir, dry_run=args.dry_run)
             if files_patched == 0:
                 logger.info("No outdated files found in latest patch")
             elif files_patched == 1:

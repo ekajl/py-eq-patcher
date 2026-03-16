@@ -20,6 +20,7 @@ def p99_mock_page():
     """
     return content
 
+
 @pytest.fixture
 def mock_p99_page_successful_transport(p99_mock_page):
     return httpx.MockTransport(
@@ -75,6 +76,7 @@ def zip_file():
                 f.unlink()
             item.rmdir()
 
+
 @pytest.fixture
 def mock_zip_transport(zip_file):
     return httpx.MockTransport(
@@ -82,6 +84,7 @@ def mock_zip_transport(zip_file):
             HTTPStatus.OK, content=zip_file
         )
     )
+
 
 @pytest.fixture
 def mock_patch_set():
@@ -117,7 +120,7 @@ def mock_install_dir():
     mock_install_path = tmp_path / "mock_install"
 
     mock_install_path.mkdir()
-    
+
     files_and_content = {
         "file_a.txt": "Test data file_a",
         "file_b.txt": "Test data"
@@ -137,6 +140,3 @@ def mock_install_dir():
             for f in (tmp_path / item.name).rglob("*"):
                 f.unlink()
             item.rmdir()
-
-    
-    

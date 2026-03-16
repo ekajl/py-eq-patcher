@@ -11,14 +11,15 @@ from .exceptions import NoPatchFoundException
 logger = logging.getLogger(__name__)
 
 
-def get_zip_and_unpack(url, download_path, extract_folder=None, client=httpx.Client()):
+def get_zip_and_unpack(
+        url, download_path, extract_folder=None, client=httpx.Client()):
     """Downloads the zip file at the url and extracts it to specified path and folder
 
     Parameters:
     url (str): The zip url
     download_path (Path): The path to download the zip to
     extract_folder (Path, optional): The folder to unzip to, relative to the download path. Defaults to the name of the zip
-    client (httpx.Client, optional): The httpx client to use for requests 
+    client (httpx.Client, optional): The httpx client to use for requests
 
     Returns:
     Path: The location the zip is extracted to
@@ -34,7 +35,7 @@ def get_zip_and_unpack(url, download_path, extract_folder=None, client=httpx.Cli
     _unzip(zip_download_location, zip_extract_location)
 
     return zip_extract_location
-    
+
 
 def _save_zip(url, local_path, client):
     """Downloads a file from the url and saves it to a local path
@@ -42,7 +43,7 @@ def _save_zip(url, local_path, client):
     Parameters:
     url (str): The url of the file
     local_path (Path): The destination to save the file to
-    client (httpx.Client): The httpx client to use for requests 
+    client (httpx.Client): The httpx client to use for requests
     """
     with client.stream("GET", url, timeout=30) as response:
         response.raise_for_status()
@@ -74,7 +75,7 @@ def apply_patches(patch_dir, install_dir, dry_run=False):
     int: The number of patches files
     """
     patched_file_count = 0
-    
+
     for item in patch_dir.rglob("*"):
         if item.is_file():
             file_path = item.relative_to(patch_dir)
@@ -85,6 +86,7 @@ def apply_patches(patch_dir, install_dir, dry_run=False):
                 patched_file_count += 1
 
     return patched_file_count
+
 
 def _is_same_file(a, b):
     """Checks if two files are the same by comparing MD5 sums
@@ -103,6 +105,7 @@ def _is_same_file(a, b):
         return False
 
     return True
+
 
 def _calculate_md5(fname):
     try:

@@ -39,7 +39,8 @@ def main():
     args = parser.parse_args()
 
     if args.version:
-        sys.stdout.write(f"py-eq-patcher version {py_eq_patcher.__version__}\n")
+        sys.stdout.write(
+            f"py-eq-patcher version {py_eq_patcher.__version__}\n")
         sys.exit(0)
 
     if getattr(args, "func", None):

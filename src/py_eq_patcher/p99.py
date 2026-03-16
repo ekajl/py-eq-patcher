@@ -19,7 +19,7 @@ def get_latest_patch_set(url=WEBSITE, client=httpx.Client()):
 
     Parameters:
     url (str, optional): The url to get the patch information from
-    client (httpx.Client, optional): The httpx client to use for requests 
+    client (httpx.Client, optional): The httpx client to use for requests
 
     Returns:
     PatchSet: A named tuple returned by the page parser function.
@@ -38,7 +38,7 @@ def _page_parser(html_text):
 
     if patch_link is None:
         raise NoPatchFoundException("No patch found")
-    
+
     patch_version_search = re.search('\\(([^)]+)', patch_link.text)
     if patch_version_search:
         patch_version = patch_version_search.group(1)

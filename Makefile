@@ -24,7 +24,13 @@ update-deps: .venv/.install.timestamp
 check: .venv/.install.timestamp
 	${PIP} check
 
+update: update-deps check
+
+test: .venv/.install.timestamp
+	${VIRTUAL_ENV}/bin/pytest tests/
+
+lint: .venv/.install.timestamp
+	${VIRTUAL_ENV}/bin/flake8 src/
+
 format: .venv/.install.timestamp
 	${VIRTUAL_ENV}/bin/autopep8 -a -i -r .
-
-update: update-deps check

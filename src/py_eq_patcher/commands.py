@@ -1,8 +1,7 @@
 import logging
 from pathlib import Path
-import re
 import tempfile
-from . import logcfg
+from . import logcfg # noqa F401
 from .helpers import apply_patches, get_zip_and_unpack
 from .p99 import get_latest_patch_set
 from .exceptions import NoPatchFoundException

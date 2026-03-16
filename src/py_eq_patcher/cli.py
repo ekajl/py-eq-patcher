@@ -2,7 +2,7 @@ import argparse
 import logging
 import sys
 import py_eq_patcher
-from . import commands, logcfg
+from . import commands, logcfg # noqa F401
 
 
 logger = logging.getLogger(__name__)

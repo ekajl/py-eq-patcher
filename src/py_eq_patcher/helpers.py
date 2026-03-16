@@ -1,11 +1,8 @@
 import hashlib
 import logging
 from pathlib import Path
-import re
 import shutil
 import httpx
-from bs4 import BeautifulSoup
-from .exceptions import NoPatchFoundException
 
 
 logger = logging.getLogger(__name__)
@@ -13,12 +10,14 @@ logger = logging.getLogger(__name__)
 
 def get_zip_and_unpack(
         url, download_path, extract_folder=None, client=httpx.Client()):
-    """Downloads the zip file at the url and extracts it to specified path and folder
+    """Downloads the zip file at the url and extracts it to the
+       specified path and folder
 
     Parameters:
     url (str): The zip url
     download_path (Path): The path to download the zip to
-    extract_folder (Path, optional): The folder to unzip to, relative to the download path. Defaults to the name of the zip
+    extract_folder (Path, optional): The folder to unzip to, relative
+      to the download path. Defaults to the name of the zip
     client (httpx.Client, optional): The httpx client to use for requests
 
     Returns:
@@ -64,7 +63,8 @@ def _unzip(src_zip, dst):
 
 
 def apply_patches(patch_dir, install_dir, dry_run=False):
-    """Copy files from the patch directory to the install directory if they've been updated
+    """Copy files from the patch directory to the install directory
+       if they've been updated
 
     Parameters:
     patch_dir (Path): The path to the patch files

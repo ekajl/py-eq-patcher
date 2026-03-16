@@ -12,6 +12,11 @@ logger = logging.getLogger(__name__)
 
 
 def patch(args):
+    """Patches the game directory with the latest patch set
+
+    Parameters
+    args: Command line arguments from parse args
+    """
     try:
         logger.info("Determining latest patch set")
         latest_patch_set = get_latest_patch_set()

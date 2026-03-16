@@ -1,5 +1,7 @@
 import argparse
 import logging
+import sys
+import py_eq_patcher
 from . import commands, logcfg
 
 
@@ -19,7 +21,6 @@ def main():
         description="Patch your P99 installation with the latest files")
     parser.add_argument(
         "--version",
-        "-v",
         action="store_true",
         default=False,
         help="Display version number",
@@ -28,7 +29,7 @@ def main():
         "--dry-run",
         action="store_true",
         default=False,
-        help="Dry run mode. Does everything short of patching",
+        help="Dry run mode. Does everything short of overwriting files",
     )
 
     subparsers = parser.add_subparsers()
@@ -37,8 +38,11 @@ def main():
 
     args = parser.parse_args()
 
+    if args.version:
+        sys.stdout.write(f"py-eq-patcher version {py_eq_patcher.__version__}\n")
+        sys.exit(0)
+
     if getattr(args, "func", None):
-        logger.debug("Running patch func")
         args.func(args)
     else:
         parser.print_help()

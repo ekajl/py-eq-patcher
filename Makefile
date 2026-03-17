@@ -1,4 +1,4 @@
-.PHONY: install-dev update-deps check format update
+.PHONY: install-dev update-deps check format update test lint
 
 VIRTUAL_ENV ?= .venv
 PYTHON ?= python3
